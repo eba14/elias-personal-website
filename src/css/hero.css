@@ -18,7 +18,7 @@
 }
 
 .hero-text {
-    font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+    font-family: var(--font-display);
     font-size: 3.8rem;
     color: #fff;
     font-weight: 700;

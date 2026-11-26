@@ -136,6 +136,49 @@
     to { opacity: 0; transform: translateY(-8px); }
 }
 
+/* Course Skills Modal */
+.course-skills-modal-content {
+    max-width: 420px;
+    width: 90%;
+    text-align: center;
+}
+
+.course-skills-modal-content .close-btn {
+    margin-bottom: 22px;
+}
+
+.course-skills-modal-content .course-skills-modal-code {
+    font-family: var(--font-mono);
+    font-size: 1.1rem;
+    color: #f4b400;
+    letter-spacing: 0.04em;
+    margin: 0 0 6px 0;
+}
+
+.course-skills-modal-content h3 {
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    color: #fff;
+    margin: 0 0 22px 0;
+}
+
+.course-skills-modal-content .course-skills-modal-label {
+    font-family: var(--font-mono);
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #6eb5ff;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin: 0 0 12px 0;
+}
+
+.course-skills-modal-content .skills-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+}
+
 /* Project Modal Styles */
 .project-modal-content {
     max-width: 800px;
@@ -188,7 +231,7 @@
 }
 
 .project-tech-stack h4 {
-    font-family: 'Montserrat', sans-serif;
+    font-family: var(--font-display);
     font-size: 1.1rem;
     color: #f4b400;
     margin: 0 0 10px 0;

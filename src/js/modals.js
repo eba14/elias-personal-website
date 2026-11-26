@@ -14,6 +14,36 @@ function closeAboutMeModal() {
   }, 240);
 }
 
+// Opens the course skills modal, populated from the clicked course card's
+// hidden .course-skills data (code, name, and skill tags)
+function openCourseSkillsModal(card) {
+  const modal   = document.getElementById('course-skills-modal');
+  if (!modal) return;
+  const codeEl  = document.getElementById('course-skills-modal-code');
+  const nameEl  = document.getElementById('course-skills-modal-name');
+  const tagsEl  = document.getElementById('course-skills-modal-tags');
+  const source  = card.querySelector('.course-skills');
+
+  if (codeEl) codeEl.textContent = card.querySelector('.course-code')?.textContent || '';
+  if (nameEl) nameEl.textContent = card.querySelector('.course-name')?.textContent || '';
+  if (tagsEl) tagsEl.innerHTML   = source ? source.innerHTML : '';
+
+  modal.classList.remove('fade-out');
+  modal.style.display   = 'flex';
+  modal.style.animation = 'fadeIn 0.3s ease';
+}
+
+function closeCourseSkillsModal() {
+  const modal = document.getElementById('course-skills-modal');
+  if (!modal) return;
+  modal.style.animation = '';
+  modal.classList.add('fade-out');
+  setTimeout(() => {
+    modal.style.display = 'none';
+    modal.classList.remove('fade-out');
+  }, 240);
+}
+
 // ─── Shared project gallery lightbox ────────────────────────────────────────
 
 const ROBOT_GALLERY = [

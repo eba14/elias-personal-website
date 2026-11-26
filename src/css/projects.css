@@ -39,7 +39,7 @@
     cursor: pointer;
     transition: all 0.3s ease;
     user-select: none;
-    font-family: 'Montserrat', sans-serif;
+    font-family: var(--font-display);
     width: 100%;
     text-align: left;
     outline: none;
@@ -63,7 +63,7 @@
     display: flex;
     align-items: center;
     gap: 12px;
-    font-family: 'Montserrat', sans-serif;
+    font-family: var(--font-display);
 }
 
 .projects-count {
@@ -249,7 +249,7 @@
 }
 
 .project-content h3 {
-    font-family: 'Montserrat', sans-serif;
+    font-family: var(--font-display);
     font-size: 1.15rem;
     font-weight: 600;
     color: #ffffff;
@@ -265,7 +265,7 @@
 }
 
 .project p {
-    font-family: 'Source Sans Pro', sans-serif;
+    font-family: var(--font-body);
     font-size: 1rem;
     line-height: 1.6;
     color: #e0e0e0;
@@ -421,7 +421,7 @@ img[src*="UWECE"] {
 }
 
 .academic-project-content h3 {
-    font-family: 'Montserrat', sans-serif;
+    font-family: var(--font-display);
     font-size: 1.15rem;
     font-weight: 600;
     color: #ffffff;
@@ -451,7 +451,7 @@ img[src*="UWECE"] {
     cursor: pointer;
     transition: all 0.3s ease;
     border-bottom: 3px solid transparent;
-    font-family: 'Montserrat', sans-serif;
+    font-family: var(--font-display);
 }
 
 .internship-tab-btn:hover {
@@ -495,7 +495,7 @@ img[src*="UWECE"] {
     color: #6eb5ff;
     padding: 5px 16px;
     border-radius: 20px;
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-mono);
     font-size: 0.82rem;
     font-weight: 600;
     z-index: 5;
@@ -574,7 +574,7 @@ img[src*="UWECE"] {
     gap: 7px;
     padding: 4px 12px;
     border-radius: 20px;
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-mono);
     font-size: 0.75rem;
     font-weight: 600;
     letter-spacing: 0.3px;
@@ -608,7 +608,7 @@ img[src*="UWECE"] {
 }
 
 .status-hint {
-    font-family: 'Source Sans Pro', 'Inter', sans-serif;
+    font-family: var(--font-body);
     font-size: 0.82rem;
     font-style: italic;
 }
@@ -639,7 +639,7 @@ img[src*="UWECE"] {
     border: 1px solid rgba(110, 181, 255, 0.3);
     border-radius: 20px;
     color: #6eb5ff;
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-mono);
     font-size: 0.85rem;
     font-weight: 600;
     letter-spacing: 0.3px;
@@ -711,7 +711,7 @@ img[src*="UWECE"] {
 }
 
 .gallery-modal-title {
-    font-family: 'Montserrat', sans-serif;
+    font-family: var(--font-display);
     font-size: 1.05rem;
     font-weight: 600;
     color: #6eb5ff;
@@ -814,7 +814,7 @@ img[src*="UWECE"] {
     border-radius: 10px;
     text-decoration: none;
     color: rgba(255, 255, 255, 0.85);
-    font-family: 'Montserrat', sans-serif;
+    font-family: var(--font-display);
     font-size: 0.85rem;
     font-weight: 500;
     letter-spacing: 0.3px;
@@ -865,7 +865,7 @@ img[src*="UWECE"] {
 }
 
 .gallery-caption {
-    font-family: 'Source Sans Pro', sans-serif;
+    font-family: var(--font-body);
     font-size: 0.85rem;
     color: rgba(255,255,255,0.55);
     margin: 0;
@@ -904,7 +904,7 @@ img[src*="UWECE"] {
     border: 1px solid rgba(110, 181, 255, 0.22);
     border-radius: 20px;
     padding: 4px 14px;
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-mono);
     font-size: 0.78rem;
     font-weight: 600;
     color: #6eb5ff;

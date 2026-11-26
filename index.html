@@ -17,7 +17,7 @@
     <meta name="twitter:image" content="https://eba14.github.io/elias-personal-website/src/images/favicon.svg">
     <!-- Favicon Link (added here) -->
     <link rel="icon" href="src/images/favicon.svg" type="image/svg+xml">
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Montserrat:wght@400;600&family=Source+Sans+Pro&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="src/styles.css">
 </head>
 <body>
@@ -49,6 +49,7 @@
         <div class="right-side">
             <div id="about-me-container"></div>
             <div id="work-history-container"></div>
+            <div id="extracurricular-container"></div>
             <div id="leadership-container"></div>
             <div id="coursework-container"></div>
             <div id="projects-container"></div>
@@ -66,7 +67,7 @@
             <div class="about-me-content">
                 <p>Hello, and welcome to my website!</p>
 
-                <p>I'm Elias Assalif, an undergraduate student majoring in Electrical and Computer Engineering (ECE) and minoring in Applied Mathematics (AMATH) at the <a href="https://www.washington.edu/" target="_blank">University of Washington</a> (Graduation Year: 2028). My academic interests are centered around the <strong>Computing</strong> and <strong>Embedded Systems</strong> pathways within ECE, driven by a curiosity for how software and hardware work together to build things that matter.</p>
+                <p>I'm Elias Assalif, an undergraduate student majoring in Electrical and Computer Engineering (ECE) at the <a href="https://www.washington.edu/" target="_blank">University of Washington</a> (Graduation Year: 2028). My academic interests are centered around the <strong>Computing</strong> and <strong>Embedded Systems</strong> pathways within ECE, driven by a curiosity for how software and hardware work together to build things that matter.</p>
 
                 <p>My technical interests range from scalable software systems to digital logic, circuits, FPGAs, and robotics. I enjoy working across the hardware-software interface, and I'm always looking for opportunities to grow and deepen my understanding within these fields as an engineer. Whether it's writing production-level code or designing logic at the hardware level, I find passion in building things that are both well-engineered and impactful.</p>
 
@@ -76,6 +77,17 @@
 
                 <p>Feel free to explore my work on this page, and if you're interested in connecting, don't hesitate to reach out!</p>
             </div>
+        </div>
+    </div>
+
+    <!-- Course Skills Modal -->
+    <div class="popup" id="course-skills-modal">
+        <div class="popup-content course-skills-modal-content">
+            <button class="close-btn" onclick="closeCourseSkillsModal()">X</button>
+            <p class="course-skills-modal-code" id="course-skills-modal-code"></p>
+            <h3 id="course-skills-modal-name"></h3>
+            <p class="course-skills-modal-label">Skills:</p>
+            <div class="skills-tags" id="course-skills-modal-tags"></div>
         </div>
     </div>
 

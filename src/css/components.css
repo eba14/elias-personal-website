@@ -78,7 +78,7 @@
 
 /* Enhanced Typography for Cards */
 .enhanced-card h3 {
-    font-family: 'Montserrat', sans-serif;
+    font-family: var(--font-display);
     font-size: 1.75rem;
     font-weight: 700;
     color: #ffffff;
@@ -95,7 +95,7 @@
 }
 
 .enhanced-card p {
-    font-family: 'Inter', 'Source Sans Pro', sans-serif;
+    font-family: var(--font-body);
     font-size: 0.95rem;
     line-height: 1.7;
     color: #d0d0d0;
@@ -111,7 +111,7 @@
 }
 
 .enhanced-card .skills-section h4 {
-    font-family: 'Montserrat', sans-serif;
+    font-family: var(--font-display);
     font-size: 1.1rem;
     color: #f4b400;
     margin: 0 0 12px 0;
@@ -295,7 +295,7 @@
 /* Removed shifting translate and unused rotating ring to avoid distracting movement. */
 
 .profile-name {
-    font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+    font-family: var(--font-display);
     font-size: clamp(1.5rem, 2.5vw, 2.2rem);
     font-weight: 600;
     color: #ffffff;
@@ -307,7 +307,7 @@
 }
 
 .profile-tagline {
-    font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+    font-family: var(--font-body);
     font-size: 0.88rem;
     color: #93c4ff;
     margin: 0;
@@ -347,7 +347,7 @@
 
 
 .profile-location {
-    font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+    font-family: var(--font-body);
     font-size: 0.98rem;
     color: #bcd8ff;
     margin: 0;
@@ -450,7 +450,7 @@
 
 /* Section Titles */
 .section-title {
-    font-family: 'Montserrat', sans-serif;
+    font-family: var(--font-display);
     display: block;
     width: max-content;
     margin: 25px auto 12px;
@@ -546,7 +546,7 @@
     display: flex;
     align-items: center;
     gap: 12px;
-    font-family: 'Montserrat', sans-serif;
+    font-family: var(--font-display);
 }
 
 .course-count {
@@ -561,7 +561,7 @@
     border-radius: 8px;
     font-size: 0.85rem;
     font-weight: 700;
-    font-family: 'Montserrat', sans-serif;
+    font-family: var(--font-display);
     flex-shrink: 0;
 }
 
@@ -687,7 +687,7 @@
 }
 
 .course-code {
-    font-family: 'JetBrains Mono', 'Fira Code', monospace;
+    font-family: var(--font-mono);
     font-size: 0.9rem;
     color: #f4b400;
     font-weight: 600;
@@ -745,6 +745,21 @@ img[alt="South Seattle College logo"] {
     font-size: 0.85rem;
     font-style: italic;
     margin-left: auto;
+}
+
+/* Course cards with a skills modal — click the card to view its skills
+   (same click-to-reveal pattern as the profile picture -> About Me modal).
+   .course-skills itself is a hidden data source read by openCourseSkillsModal(). */
+.course-card.has-skills {
+    cursor: pointer;
+}
+
+.course-card.has-skills:hover {
+    border-color: rgba(244, 180, 0, 0.45);
+}
+
+.course-skills {
+    display: none;
 }
 
 /* Course logo placed at the end of each course row. Use contain to preserve full image */
@@ -870,7 +885,7 @@ img[alt="South Seattle College logo"] {
     display: flex;
     align-items: center;
     gap: 12px;
-    font-family: 'Montserrat', sans-serif;
+    font-family: var(--font-display);
     flex: 1;
 }
 
@@ -886,7 +901,7 @@ img[alt="South Seattle College logo"] {
     border-radius: 8px;
     font-size: 0.85rem;
     font-weight: 700;
-    font-family: 'Montserrat', sans-serif;
+    font-family: var(--font-display);
     margin-left: auto;
     margin-right: 12px;
     flex-shrink: 0;
@@ -1051,7 +1066,7 @@ img[alt="Evans Scholar Logo"] {
 }
 
 .org-card h3 {
-    font-family: 'Montserrat', sans-serif;
+    font-family: var(--font-display);
     font-size: 1.2rem;
     font-weight: 600;
     color: #fff;
@@ -1067,7 +1082,7 @@ img[alt="Evans Scholar Logo"] {
 }
 
 .date-text {
-    font-family: 'JetBrains Mono', 'Fira Code', monospace;
+    font-family: var(--font-mono);
     font-size: 0.85rem;
     color: #a0a0a0;
     margin: 0;
@@ -1094,7 +1109,7 @@ footer {
     transform: translateY(100%);
     transition: transform 0.3s ease;
     z-index: 100;
-    font-family: 'JetBrains Mono', 'Fira Code', 'Source Code Pro', monospace;
+    font-family: var(--font-mono);
     font-size: 0.85rem;
     font-weight: 400;
     letter-spacing: 1px;

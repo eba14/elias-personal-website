@@ -1,4 +1,24 @@
 /* Global Styles */
+:root {
+    --font-display: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --font-mono: 'JetBrains Mono', 'Fira Code', 'Source Code Pro', monospace;
+
+    /* Shared grid + glow overlay reused by body and header — only the base
+       gradient underneath (deepest layer) differs between the two. */
+    --bg-grid-overlay:
+        linear-gradient(90deg, rgba(110, 181, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(0deg, rgba(110, 181, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(45deg, rgba(244, 180, 0, 0.02) 0%, transparent 50%),
+        linear-gradient(-45deg, rgba(110, 181, 255, 0.02) 0%, transparent 50%),
+        radial-gradient(circle at 25% 25%, rgba(110, 181, 255, 0.04) 0%, transparent 50%),
+        radial-gradient(circle at 75% 75%, rgba(244, 180, 0, 0.03) 0%, transparent 50%);
+    --bg-grid-overlay-size:
+        60px 60px, 60px 60px,
+        200px 200px, 200px 200px,
+        300px 300px, 300px 300px;
+}
+
 html {
     background-color: #111;
     scroll-behavior: auto;
@@ -6,22 +26,15 @@ html {
 }
 
 body {
-    font-family: 'Source Sans Pro', sans-serif;
+    font-family: var(--font-body);
     margin: 0;
     padding: 0;
     padding-bottom: 0;
     background:
-        linear-gradient(90deg, rgba(110, 181, 255, 0.03) 1px, transparent 1px),
-        linear-gradient(0deg, rgba(110, 181, 255, 0.03) 1px, transparent 1px),
-        linear-gradient(45deg, rgba(244, 180, 0, 0.02) 0%, transparent 50%),
-        linear-gradient(-45deg, rgba(110, 181, 255, 0.02) 0%, transparent 50%),
-        radial-gradient(circle at 25% 25%, rgba(110, 181, 255, 0.04) 0%, transparent 50%),
-        radial-gradient(circle at 75% 75%, rgba(244, 180, 0, 0.03) 0%, transparent 50%),
+        var(--bg-grid-overlay),
         linear-gradient(135deg, #081529 0%, #0d1f42 25%, #0a1a3a 50%, #0f1c3d 75%, #061220 100%);
-    background-size: 
-        60px 60px, 60px 60px,
-        200px 200px, 200px 200px,
-        300px 300px, 300px 300px,
+    background-size:
+        var(--bg-grid-overlay-size),
         100% 100%;
     background-attachment: fixed;
     color: #fff;
@@ -95,7 +108,7 @@ html.cursor-active * {
 }
 
 .loader-logo {
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', sans-serif;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     font-size: 3rem;
     font-weight: 800;
     color: #6eb5ff;
@@ -223,7 +236,7 @@ html.cursor-active * {
     color: #c8e0ff;
     padding: 9px 22px;
     border-radius: 20px;
-    font-family: 'Montserrat', sans-serif;
+    font-family: var(--font-display);
     font-size: 0.82rem;
     font-weight: 600;
     letter-spacing: 0.3px;

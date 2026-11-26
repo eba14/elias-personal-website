@@ -27,8 +27,9 @@ function loadContentComponents() {
   const sections = [
     { id: 'about-me-container',      file: 'about-me.html' },
     { id: 'work-history-container',  file: 'work-history.html',  setup: setupAwsInternshipTabs },
+    { id: 'extracurricular-container', file: 'extracurricular.html' },
     { id: 'leadership-container',    file: 'leadership.html' },
-    { id: 'coursework-container',    file: 'coursework.html',    setup: setupCourseworkAccordion },
+    { id: 'coursework-container',    file: 'coursework.html',    setup: () => { setupCourseworkAccordion(); setupCourseSkillsToggle(); } },
     { id: 'projects-container',      file: 'projects.html',      setup: () => { setupProjectsTabs(); setupGalleryButtons(); } },
     { id: 'hackathons-container',    file: 'hackathons.html',    setup: setupHackathonAccordion },
     { id: 'organizations-container', file: 'organizations.html' },
@@ -101,6 +102,15 @@ function setupCourseworkAccordion() {
     });
   });
 
+}
+
+// Course cards with relevant skills open a modal on click (only cards with .has-skills)
+function setupCourseSkillsToggle() {
+  document.querySelectorAll('.course-card.has-skills').forEach(card => {
+    card.addEventListener('click', function () {
+      openCourseSkillsModal(this);
+    });
+  });
 }
 
 // Hackathon accordion

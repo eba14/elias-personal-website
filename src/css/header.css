@@ -1,17 +1,10 @@
 /* Header Section */
 header {
     background:
-        linear-gradient(90deg, rgba(110, 181, 255, 0.03) 1px, transparent 1px),
-        linear-gradient(0deg, rgba(110, 181, 255, 0.03) 1px, transparent 1px),
-        linear-gradient(45deg, rgba(244, 180, 0, 0.02) 0%, transparent 50%),
-        linear-gradient(-45deg, rgba(110, 181, 255, 0.02) 0%, transparent 50%),
-        radial-gradient(circle at 25% 25%, rgba(110, 181, 255, 0.04) 0%, transparent 50%),
-        radial-gradient(circle at 75% 75%, rgba(244, 180, 0, 0.03) 0%, transparent 50%),
+        var(--bg-grid-overlay),
         linear-gradient(135deg, #030c18 0%, #081a35 25%, #051220 50%, #0a1d3a 75%, #020a12 100%);
     background-size:
-        60px 60px, 60px 60px,
-        200px 200px, 200px 200px,
-        300px 300px, 300px 300px,
+        var(--bg-grid-overlay-size),
         100% 100%;
     background-attachment: scroll;
     padding: 20px 8px;
@@ -34,7 +27,7 @@ header.scrolled {
 /* Floating Navigation Container */
 nav {
     width: 100%;
-    max-width: 1400px;
+    max-width: 1550px;
     display: flex;
     justify-content: center;
     padding: 0 8px;
@@ -48,19 +41,18 @@ nav {
     background: rgba(20, 20, 20, 0.8);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
-    padding: 15px 60px;
-    border-radius: 50px;
+    padding: 14px 58px;
+    border-radius: 18px;
     border: 1px solid rgba(244, 180, 0, 0.3);
     box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
-    gap: 60px;
-    max-width: 1350px;
-    width: 100%;
+    gap: 32px;
+    width: auto;
     box-sizing: border-box;
     transition: all 0.3s ease;
 }
 
 header.scrolled .nav-container {
-    padding: 12px 45px;
+    padding: 11px 46px;
 }
 
 /* Logo */
@@ -68,13 +60,12 @@ header.scrolled .nav-container {
     display: flex;
     align-items: center;
     flex-shrink: 0;
-    flex: 1;
 }
 
 .elias-a {
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', sans-serif;
+    font-family: var(--font-display);
     font-size: 1.6rem;
-    font-weight: 800;
+    font-weight: 700;
     color: #fff;
     padding: 0;
     padding-left: 8px;
@@ -102,22 +93,23 @@ header.scrolled .nav-container {
 .nav-link {
     text-decoration: none;
     color: #fff;
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', sans-serif;
+    font-family: var(--font-display);
     font-size: 0.95rem;
-    padding: 8px 20px;
+    padding: 8px 14px;
     border-radius: 5px;
     transition: all 0.3s ease;
     display: inline-block;
     position: relative;
     font-weight: 500;
     white-space: nowrap;
+    line-height: 1.2;
 }
 
 .nav-divider {
     color: rgba(255, 255, 255, 0.4);
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', sans-serif;
+    font-family: var(--font-display);
     font-size: 0.95rem;
-    margin: 0 10px;
+    margin: 0 6px;
     user-select: none;
     line-height: 1;
 }
@@ -130,8 +122,8 @@ header.scrolled .nav-container {
 
 .nav-link.active {
     color: #f4b400;
-    background: rgba(244, 180, 0, 0.15);
-    box-shadow: 0 0 20px rgba(244, 180, 0, 0.3);
+    background: rgba(244, 180, 0, 0.12);
+    box-shadow: 0 0 0 1px rgba(244, 180, 0, 0.25);
 }
 
 /* Navigation Link Shimmer Effect */
@@ -235,7 +227,7 @@ header.scrolled .nav-container {
     padding: 15px 20px;
     color: #fff;
     text-decoration: none;
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', sans-serif;
+    font-family: var(--font-display);
     font-size: 0.95rem;
     border-bottom: 1px solid rgba(255, 255, 255, 0.1);
     transition: all 0.3s ease;
@@ -344,7 +336,7 @@ header.scrolled .nav-container {
     padding: 4px 2px;
     color: rgba(255, 255, 255, 0.42);
     text-decoration: none;
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', sans-serif;
+    font-family: var(--font-display);
     font-size: 0.6rem;
     font-weight: 500;
     letter-spacing: 0.15px;

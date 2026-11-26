@@ -211,7 +211,7 @@ img[alt="Amazon Brand Ambassador Logo"] {
 }
 
 .timeline-content h3 {
-    font-family: 'Montserrat', sans-serif;
+    font-family: var(--font-display);
     font-size: 1.25rem;
     font-weight: 600;
     color: #ffffff;
@@ -230,7 +230,7 @@ img[alt="Amazon Brand Ambassador Logo"] {
 }
 
 .skills-section h4 {
-    font-family: 'Montserrat', sans-serif;
+    font-family: var(--font-display);
     font-size: 1.3rem;
     color: #f4b400;
     margin: 0 0 8px 0;
@@ -287,6 +287,31 @@ img[alt="Amazon Brand Ambassador Logo"] {
     transition: all 0.1s ease;
 }
 
+/* Coming-soon work experience entries */
+.coming-soon-badge {
+    display: inline-flex;
+    align-items: center;
+    vertical-align: middle;
+    background: rgba(244, 180, 0, 0.12);
+    color: #f4b400;
+    border: 1px solid rgba(244, 180, 0, 0.35);
+    padding: 3px 11px;
+    border-radius: 20px;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-left: 10px;
+}
+
+.upcoming-note {
+    color: #a0a0a0;
+    font-style: italic;
+    margin-top: 10px;
+    margin-bottom: 0;
+}
+
 /* Timeline content links styling */
 .timeline-content a {
     color: #4a97e8;
@@ -326,7 +351,7 @@ img[alt="Amazon Brand Ambassador Logo"] {
     cursor: pointer;
     transition: all 0.3s ease;
     border-bottom: 3px solid transparent;
-    font-family: 'Montserrat', sans-serif;
+    font-family: var(--font-display);
 }
 
 .internship-tab-btn:hover {
