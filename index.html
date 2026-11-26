@@ -19,6 +19,18 @@
     <link rel="icon" href="src/images/favicon.svg" type="image/svg+xml">
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="src/styles.css">
+    <script>
+        // Applied before first paint to avoid a flash of the wrong theme.
+        // Dark is the site's native default — only switch if the visitor
+        // has explicitly chosen light before.
+        (function () {
+            try {
+                if (localStorage.getItem('theme') === 'light') {
+                    document.documentElement.setAttribute('data-theme', 'light');
+                }
+            } catch (e) {}
+        })();
+    </script>
 </head>
 <body>
     <!-- Custom cursor (pointer devices only, hidden until first mouse move) -->
@@ -133,6 +145,7 @@
   
   <!-- Load modular JavaScript files -->
   <script src="src/js/modals.js"></script>
+  <script src="src/js/theme.js"></script>
   <script src="src/js/components.js"></script>
   <script src="src/js/hero.js"></script>
   <script src="src/js/navigation.js"></script>

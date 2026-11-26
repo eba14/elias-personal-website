@@ -26,6 +26,7 @@ document.addEventListener('DOMContentLoaded', function() {
   loadComponents()
     .then(() => {
       setupInteractions();
+      setupThemeToggle();
       initGalleryModal();
       initializeHeader();
       initializeMobileNavigation();

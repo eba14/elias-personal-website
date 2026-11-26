@@ -1,11 +1,12 @@
-/* Header Section */
+/* Header Section — a fine horizontal "scanline" texture, distinct from
+   both the content area's dotted grid and the profile panel's flat fill,
+   so all three surfaces read as visually different from one another. */
 header {
     background:
-        var(--bg-grid-overlay),
+        repeating-linear-gradient(180deg, rgba(255, 255, 255, 0.05) 0px, rgba(255, 255, 255, 0.05) 1px, transparent 1px, transparent 4px),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.05) 0%, transparent 55%),
         linear-gradient(135deg, #030c18 0%, #081a35 25%, #051220 50%, #0a1d3a 75%, #020a12 100%);
-    background-size:
-        var(--bg-grid-overlay-size),
-        100% 100%;
+    background-size: 100% 100%, 100% 100%, 100% 100%;
     background-attachment: scroll;
     padding: 20px 8px;
     position: fixed;
@@ -41,7 +42,7 @@ nav {
     background: rgba(20, 20, 20, 0.8);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
-    padding: 14px 58px;
+    padding: 14px 34px;
     border-radius: 18px;
     border: 1px solid rgba(244, 180, 0, 0.3);
     box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
@@ -52,7 +53,7 @@ nav {
 }
 
 header.scrolled .nav-container {
-    padding: 11px 46px;
+    padding: 11px 26px;
 }
 
 /* Logo */
@@ -252,6 +253,104 @@ header.scrolled .nav-container {
     to {
         opacity: 1;
         transform: translateY(0);
+    }
+}
+
+/* ─── Theme switch (sliding sun / crescent-moon square-icon switch) ───
+   Absolutely positioned within header (which is itself position:fixed), so
+   top:50%/translateY(-50%) keeps it perfectly vertically centered on the
+   nav pill in both the normal and .scrolled header states automatically —
+   and it stays fully independent of the nav pill's own width. */
+.theme-switch {
+    position: absolute;
+    top: 50%;
+    right: 24px;
+    transform: translateY(-50%);
+    z-index: 1050;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 76px;
+    height: 40px;
+    padding: 4px;
+    box-sizing: border-box;
+    background: rgba(20, 20, 20, 0.8);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(244, 180, 0, 0.3);
+    border-radius: 10px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+    cursor: pointer;
+    transition: background 0.3s ease, border-color 0.3s ease;
+}
+
+.theme-switch-icon {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    flex-shrink: 0;
+    transition: color 0.3s ease;
+}
+
+.theme-switch-icon-sun {
+    color: rgba(255, 255, 255, 0.4);
+}
+
+.theme-switch-icon-moon {
+    color: #1b2436;
+}
+
+.theme-switch[aria-checked="true"] .theme-switch-icon-sun {
+    color: #2b2000;
+}
+
+.theme-switch[aria-checked="true"] .theme-switch-icon-moon {
+    color: rgba(255, 255, 255, 0.4);
+}
+
+.theme-switch-thumb {
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    z-index: 1;
+    width: 30px;
+    height: 30px;
+    border-radius: 7px;
+    background: #6eb5ff;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+    transform: translateX(36px);
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), background 0.3s ease;
+}
+
+.theme-switch[aria-checked="true"] .theme-switch-thumb {
+    transform: translateX(0);
+    background: #f4b400;
+}
+
+@media screen and (max-width: 480px) {
+    .theme-switch {
+        right: 12px;
+        width: 64px;
+        height: 34px;
+    }
+
+    .theme-switch-icon {
+        width: 24px;
+        height: 24px;
+    }
+
+    .theme-switch-thumb {
+        width: 24px;
+        height: 24px;
+        transform: translateX(30px);
+    }
+
+    .theme-switch[aria-checked="true"] .theme-switch-thumb {
+        transform: translateX(0);
     }
 }
 
