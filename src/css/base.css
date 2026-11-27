@@ -191,9 +191,13 @@ html.cursor-active * {
     65%      { transform: translate(-65px,50px) scale(1.03); }
 }
 
-/* Hide blobs on touch devices */
+/* Hide blobs and the custom cursor on touch devices — there's no mouse to
+   drive them, and their fixed default position can cause a tiny horizontal
+   scroll sliver on narrow phones. */
 @media (pointer: coarse) {
     .bg-blob { display: none; }
+    #cursor-dot,
+    #cursor-ring { display: none; }
 }
 
 /* ─── Back to top ─── */

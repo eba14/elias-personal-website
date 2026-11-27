@@ -1056,7 +1056,7 @@ img[alt="Evans Scholar Logo"] {
     transform: scale(1.27);
 }
 
-.org-logo:hover {
+.org-card:hover .org-logo {
     border-color: rgba(100, 150, 200, 0.8);
 }
 

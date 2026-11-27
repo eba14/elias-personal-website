@@ -3,7 +3,7 @@
    so all three surfaces read as visually different from one another. */
 header {
     background:
-        repeating-linear-gradient(180deg, rgba(255, 255, 255, 0.05) 0px, rgba(255, 255, 255, 0.05) 1px, transparent 1px, transparent 4px),
+        repeating-linear-gradient(180deg, rgba(110, 181, 255, 0.16) 0px, rgba(110, 181, 255, 0.16) 1px, transparent 1px, transparent 6px),
         linear-gradient(180deg, rgba(255, 255, 255, 0.05) 0%, transparent 55%),
         linear-gradient(135deg, #030c18 0%, #081a35 25%, #051220 50%, #0a1d3a 75%, #020a12 100%);
     background-size: 100% 100%, 100% 100%, 100% 100%;
@@ -18,7 +18,7 @@ header {
     transition: all 0.3s ease;
     display: flex;
     justify-content: center;
-    border-bottom: 1px solid rgba(244, 180, 0, 0.2);
+    border-bottom: 2px solid rgba(244, 180, 0, 0.45);
 }
 
 header.scrolled {
@@ -288,27 +288,6 @@ header.scrolled .nav-container {
     }
 }
 
-@media screen and (max-width: 992px) {
-    .nav-links {
-        display: none;
-    }
-
-    .mobile-menu-toggle {
-        display: flex;
-    }
-
-    .nav-container {
-        width: 100%;
-        padding: 12px 30px;
-        gap: 20px;
-        justify-content: space-between;
-    }
-
-    #bottom-nav {
-        display: flex;
-    }
-}
-
 /* ─── Bottom navigation bar (mobile only) ─── */
 #bottom-nav {
     display: none;
@@ -358,6 +337,27 @@ header.scrolled .nav-container {
 
 .bottom-nav-item.active svg {
     transform: translateY(-1px) scale(1.12);
+}
+
+@media screen and (max-width: 992px) {
+    .nav-links {
+        display: none;
+    }
+
+    .mobile-menu-toggle {
+        display: flex;
+    }
+
+    .nav-container {
+        width: 100%;
+        padding: 12px 30px;
+        gap: 20px;
+        justify-content: space-between;
+    }
+
+    #bottom-nav {
+        display: flex;
+    }
 }
 
 /* Hide bottom nav on landscape phones (header hamburger takes over) */
