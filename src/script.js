@@ -54,14 +54,24 @@ document.addEventListener('DOMContentLoaded', function() {
 
 // Footer show/hide — skipped while loading screen is present
 // (document height is unreliable until all sections have injected their HTML)
-window.addEventListener('scroll', function() {
-  if (document.getElementById('loading-screen')) return;
-  const footer = document.getElementById('footer');
-  if (footer) {
-    const atBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 10;
-    footer.classList.toggle('show', atBottom);
-  }
-});
+// Batched into one rAF per frame — scrollHeight forces a layout read, which
+// is expensive to repeat for every raw scroll event.
+(function () {
+  let ticking = false;
+  window.addEventListener('scroll', function() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => {
+      ticking = false;
+      if (document.getElementById('loading-screen')) return;
+      const footer = document.getElementById('footer');
+      if (footer) {
+        const atBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 10;
+        footer.classList.toggle('show', atBottom);
+      }
+    });
+  }, { passive: true });
+})();
 
 function initializeHeader() {
   // Nav active state + smooth scroll handled by ScrollEffects + SmoothScroll in initializeScrollEffects()

@@ -56,11 +56,22 @@ class ScrollEffects {
     }
 
     init() {
+        // Batch all per-scroll work into one requestAnimationFrame per frame
+        // instead of running it synchronously for every raw scroll event —
+        // scroll events can fire far more often than the screen can repaint,
+        // and updateActiveNav() reads layout properties (offsetTop/Height)
+        // that are expensive to recompute at that frequency.
+        let ticking = false;
         window.addEventListener('scroll', () => {
-            this.updateScrollProgress();
-            this.updateActiveNav();
-            this.updateHeaderState();
-        });
+            if (ticking) return;
+            ticking = true;
+            requestAnimationFrame(() => {
+                this.updateScrollProgress();
+                this.updateActiveNav();
+                this.updateHeaderState();
+                ticking = false;
+            });
+        }, { passive: true });
 
         // Initial calls
         this.updateScrollProgress();

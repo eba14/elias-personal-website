@@ -57,32 +57,36 @@ html.cursor-active * {
 
 #cursor-dot {
     position: fixed;
+    top: 0;
+    left: 0;
     width: 5px;
     height: 5px;
     background: rgba(255, 255, 255, 0.9);
     border-radius: 50%;
     pointer-events: none;
     z-index: 99999;
-    transform: translate(-50%, -50%);
+    transform: translate3d(-200px, -200px, 0) translate(-50%, -50%);
     opacity: 0;
-    will-change: left, top;
+    will-change: transform;
     transition: opacity 0.2s, background 0.18s ease;
 }
 
 #cursor-ring {
     position: fixed;
+    top: 0;
+    left: 0;
     width: 26px;
     height: 26px;
     border: 1.5px solid rgba(255, 255, 255, 0.5);
     border-radius: 50%;
     pointer-events: none;
     z-index: 99998;
-    transform: translate(-50%, -50%);
+    transform: translate3d(-200px, -200px, 0) translate(-50%, -50%);
     opacity: 0;
-    will-change: left, top;
+    will-change: transform;
     transition: width 0.18s ease, height 0.18s ease,
                 border-color 0.18s ease, box-shadow 0.18s ease,
-                opacity 0.2s, transform 0.1s ease;
+                opacity 0.2s, transform 0.1s ease-out;
 }
 
 /* ─── Loading Screen ─── */
@@ -191,9 +195,8 @@ html.cursor-active * {
     65%      { transform: translate(-65px,50px) scale(1.03); }
 }
 
-/* Hide blobs and the custom cursor on touch devices — there's no mouse to
-   drive them, and their fixed default position can cause a tiny horizontal
-   scroll sliver on narrow phones. */
+/* Hide blobs on touch devices — their fixed default position can cause a
+   tiny horizontal scroll sliver on narrow phones. */
 @media (pointer: coarse) {
     .bg-blob { display: none; }
     #cursor-dot,

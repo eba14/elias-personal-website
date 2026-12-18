@@ -9,11 +9,17 @@
   document.documentElement.classList.add('cursor-active');
 
   let tx = -200, ty = -200, rx = -200, ry = -200, started = false, inIframe = false;
+  let ringScale = 1;
+
+  // Position updates go through transform (GPU compositing) instead of
+  // left/top, which would force a layout recalculation on every frame.
+  function applyRingTransform() {
+    ring.style.transform = `translate3d(${rx}px, ${ry}px, 0) translate(-50%, -50%) scale(${ringScale})`;
+  }
 
   document.addEventListener('mousemove', (e) => {
     tx = e.clientX; ty = e.clientY;
-    dot.style.left = tx + 'px';
-    dot.style.top  = ty + 'px';
+    dot.style.transform = `translate3d(${tx}px, ${ty}px, 0) translate(-50%, -50%)`;
     if (!started) {
       started = true; rx = tx; ry = ty;
       showCursor();
@@ -23,14 +29,31 @@
     }
   }, { passive: true });
 
-  // Ring smoothly chases the cursor
-  (function loop() {
-    rx += (tx - rx) * 0.14;
-    ry += (ty - ry) * 0.14;
-    ring.style.left = rx + 'px';
-    ring.style.top  = ry + 'px';
-    requestAnimationFrame(loop);
-  })();
+  // Ring smoothly chases the cursor. Stops scheduling new frames once it
+  // has settled on the target, instead of running requestAnimationFrame
+  // forever regardless of activity.
+  let loopRunning = false;
+  function loop() {
+    const dx = tx - rx, dy = ty - ry;
+    rx += dx * 0.14;
+    ry += dy * 0.14;
+    applyRingTransform();
+    if (Math.abs(dx) > 0.05 || Math.abs(dy) > 0.05) {
+      requestAnimationFrame(loop);
+    } else {
+      rx = tx; ry = ty;
+      applyRingTransform();
+      loopRunning = false;
+    }
+  }
+  function ensureLoop() {
+    if (!loopRunning) {
+      loopRunning = true;
+      requestAnimationFrame(loop);
+    }
+  }
+  document.addEventListener('mousemove', ensureLoop, { passive: true });
+  applyRingTransform();
 
   // Named/purposeful UI elements → blue. Section backgrounds/panels stay white.
   const CONTENT =
@@ -48,7 +71,7 @@
     '#back-to-top, .copy-email-btn, .gallery-drive-link';
 
   // Transitions to remove opacity animation (used when hiding instantly)
-  const RING_TRANSITION_NO_OPACITY = 'width 0.18s ease, height 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease, transform 0.1s ease';
+  const RING_TRANSITION_NO_OPACITY = 'width 0.18s ease, height 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease';
   const DOT_TRANSITION_NO_OPACITY  = 'background 0.18s ease';
 
   function hideCursorInstant() {
@@ -81,10 +104,12 @@
   });
 
   document.addEventListener('mousedown', () => {
-    ring.style.transform = 'translate(-50%,-50%) scale(0.72)';
+    ringScale = 0.72;
+    applyRingTransform();
   });
   document.addEventListener('mouseup', () => {
-    ring.style.transform = 'translate(-50%,-50%) scale(1)';
+    ringScale = 1;
+    applyRingTransform();
   });
   document.addEventListener('mouseleave', () => {
     hideCursorInstant();
