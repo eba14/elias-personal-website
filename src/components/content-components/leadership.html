@@ -7,23 +7,69 @@
                 <img src="images/TheBoringClub.png" alt="The Boring Club Logo" class="timeline-company-logo">
             </div>
             <div class="timeline-content">
-                <h3>Embedded Hardware Lead @ The Boring Club</h3>
-                <p class="date-text">October 2026 – Present</p>
-                <p>In this AI Hardware-in-the-Loop themed project at The Boring Club, I am leading a team that can write firmware and test itself against real hardware with little human involvement. An AI agent writes bare-metal C for ARM targets, that firmware gets checked first in QEMU emulation, then verified on real hardware, a Raspberry Pi Zero wired to a Digilent Basys 3 FPGA board that watches its actual signal behavior. The team also built a web dashboard so the agent's progress and logs can be tracked in real time. When something fails, that hardware trace gets used to revise the firmware until it passes. As Embedded Hardware Lead, I focus mainly on the physical verification half of the project.</p>
-                <p>On the hardware side, I designed the SystemVerilog trace capture core running on the Basys 3. It timestamps signal edges at 10 nanosecond resolution, buffers them in BRAM, and streams the results to a host PC over UART. I verified it in simulation first, then confirmed the timing held up on the actual board.</p>
-                <p>I also put together a set of technical guides to help new members get started with digital design and embedded programming, walking each person through building their own mini project on a Digilent Basys 3 in Vivado and running it on a Raspberry Pi Zero.</p>
-                <div class="skills-section">
-                    <h4>Skills:</h4>
-                    <div class="skills-tags">
-                        <span class="skill-tag">Technical Leadership</span>
-                        <span class="skill-tag">FPGA Programming (SystemVerilog)</span>
-                        <span class="skill-tag">Digital Design</span>
-                        <span class="skill-tag">Embedded Programming</span>
-                        <span class="skill-tag">C</span>
-                        <span class="skill-tag">Raspberry Pi</span>
-                        <span class="skill-tag">QEMU</span>
-                        <span class="skill-tag">Vivado</span>
-                        <span class="skill-tag">UART</span>
+                <h3>AI Embedded Hardware Lead @ The Boring Club</h3>
+
+                <div class="internship-tabs">
+                    <button class="internship-tab-btn active" data-tab="era-fall2026">
+                        <span class="year-label">Fall 2026</span>
+                    </button>
+                    <button class="internship-tab-btn" data-tab="era-spring2026">
+                        <span class="year-label">Spring 2026</span>
+                    </button>
+                    <button class="internship-tab-btn" data-tab="era-fall2025">
+                        <span class="year-label">Fall 2025</span>
+                    </button>
+                </div>
+
+                <div class="internship-content active" id="era-fall2026">
+                    <p class="date-text">October 2026 – Present</p>
+                    <p>The Boring Club's AI Embedded Hardware-in-the-Loop (HIL) team builds an AI agent system that autonomously writes, flashes, and self-corrects bare-metal embedded firmware against real physical hardware rather than simulation alone. As the AI Embedded Hardware Lead, I direct the hardware track across the two-quarter roadmap, working alongside software and firmware co-leads and roughly 15 contributing students, and set the wiring, protocol, and verification standards the rest of the team builds against.</p>
+                    <p>In Fall 2026, I designed, built, and hardware-verified a complete reference implementation of the full closed loop to de-risk the team's approach before the wider build: a SystemVerilog trace-capture core on a Digilent Basys 3 FPGA (a 100 MHz timestamp counter, edge-triggered strobe detection, and a circular BRAM trace buffer streaming decoded UART and GPIO data), a bare-metal UART bootloader with CRC32-verified flashing for a Raspberry Pi Zero W built directly against BCM2835 register maps with no OS or HAL, and the self-healing agent loop itself, where generated C clears a QEMU emulation gate, flashes to the physical Pi, and is graded against a real FPGA-captured trace diffed against an independently authored expected-behavior spec so the agent can never grade its own work, with real hardware failures feeding back into automatic regeneration. I also built an on-chip watchdog for autonomous hardware reset and a benchmark harness comparing pass rate, iterations-to-fix, and API cost across feedback tiers and model choice, which now serves as the team's working answer key.</p>
+                    <p>Heading into Winter 2027, I'm directing the team's extension of the FPGA's protocol-verification layer to SPI and I2C, and planning a live dashboard that visualizes a prompted task executing in real time on the physical Pi and FPGA.</p>
+                    <div class="skills-section">
+                        <h4>Skills:</h4>
+                        <div class="skills-tags">
+                            <span class="skill-tag">SystemVerilog</span>
+                            <span class="skill-tag">FPGA Design</span>
+                            <span class="skill-tag">Embedded Systems</span>
+                            <span class="skill-tag">Bare-Metal Firmware Development</span>
+                            <span class="skill-tag">Hardware-in-the-Loop (HIL) Testing</span>
+                            <span class="skill-tag">Vivado</span>
+                            <span class="skill-tag">Python</span>
+                            <span class="skill-tag">LLM Agent Orchestration</span>
+                            <span class="skill-tag">Technical Leadership</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="internship-content" id="era-spring2026">
+                    <p class="date-text">February 2026 – June 2026</p>
+                    <p>As a Hardware Design Engineer at The Boring Club, I contributed to a multi-core GPU architecture project in SystemVerilog, building components from the ground up at the gate level rather than relying on high-level abstractions. This included designing a structural register file using a 4-to-16 one-hot decoder and 32 instances of a 16-to-1 multiplexer for register selection logic, as well as a 32-bit ALU supporting 7 arithmetic and logical operations with full status flag generation, including signed overflow, carry, zero, and negative flag outputs.</p>
+                    <div class="skills-section">
+                        <h4>Skills:</h4>
+                        <div class="skills-tags">
+                            <span class="skill-tag">SystemVerilog</span>
+                            <span class="skill-tag">Digital Logic Design</span>
+                            <span class="skill-tag">Computer Architecture</span>
+                            <span class="skill-tag">Hardware Design</span>
+                            <span class="skill-tag">Quartus</span>
+                            <span class="skill-tag">ModelSim</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="internship-content" id="era-fall2025">
+                    <p class="date-text">October 2025 – March 2026</p>
+                    <p>As a Firmware Engineer at The Boring Club, I flashed and configured an NVIDIA Jetson Orin Nano for a facial recognition attendance tracker, deploying Linux OS images via BalenaEtcher and setting up Ethernet connectivity to bring up its edge computing environment, and designed the project's custom chassis in TinkerCAD.</p>
+                    <div class="skills-section">
+                        <h4>Skills:</h4>
+                        <div class="skills-tags">
+                            <span class="skill-tag">NVIDIA Jetson</span>
+                            <span class="skill-tag">Embedded Linux</span>
+                            <span class="skill-tag">Edge Computing</span>
+                            <span class="skill-tag">TinkerCAD</span>
+                            <span class="skill-tag">Hardware Design</span>
+                        </div>
                     </div>
                 </div>
             </div>

@@ -96,8 +96,8 @@
     }
     inIframe = false;
     const hit = !!e.target.closest(CONTENT);
-    dot.style.background   = hit ? 'rgba(110,181,255,0.9)'  : 'rgba(255,255,255,0.9)';
-    ring.style.borderColor = hit ? 'rgba(110,181,255,0.85)' : 'rgba(255,255,255,0.5)';
+    dot.style.background   = hit ? 'rgba(110,181,255,0.9)'  : 'rgba(255,255,255,1)';
+    ring.style.borderColor = hit ? 'rgba(110,181,255,0.85)' : 'rgba(255,255,255,0.8)';
     ring.style.width       = hit ? '38px' : '26px';
     ring.style.height      = hit ? '38px' : '26px';
     ring.style.boxShadow   = hit ? '0 0 12px rgba(110,181,255,0.3)' : 'none';

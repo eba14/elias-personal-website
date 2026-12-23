@@ -28,7 +28,7 @@ function loadContentComponents() {
     { id: 'about-me-container',      file: 'about-me.html' },
     { id: 'work-history-container',  file: 'work-history.html',  setup: setupAwsInternshipTabs },
     { id: 'extracurricular-container', file: 'extracurricular.html' },
-    { id: 'leadership-container',    file: 'leadership.html' },
+    { id: 'leadership-container',    file: 'leadership.html',    setup: setupBoringClubTabs },
     { id: 'coursework-container',    file: 'coursework.html',    setup: () => { setupCourseworkAccordion(); setupCourseSkillsToggle(); } },
     { id: 'projects-container',      file: 'projects.html',      setup: () => { setupProjectsTabs(); setupGalleryButtons(); } },
     { id: 'hackathons-container',    file: 'hackathons.html',    setup: setupHackathonAccordion },
@@ -222,17 +222,28 @@ function setupGalleryButtons() {
     });
 }
 
-// AWS internship year tabs
-function setupAwsInternshipTabs() {
-  const buttons  = document.querySelectorAll('.internship-tab-btn');
-  const contents = document.querySelectorAll('.internship-content');
+// Generic year/era tab wiring, scoped to one container so multiple
+// independent tab groups on the page (AWS internship years, Boring Club
+// eras, ...) never cross-wire each other's buttons.
+function setupTabsWithin(container) {
+  if (!container) return;
+  const buttons  = container.querySelectorAll('.internship-tab-btn');
+  const contents = container.querySelectorAll('.internship-content');
   buttons.forEach(btn => {
     btn.addEventListener('click', function () {
       buttons.forEach(b  => b.classList.remove('active'));
       contents.forEach(c => c.classList.remove('active'));
       this.classList.add('active');
-      const target = document.getElementById('internship-' + this.getAttribute('data-year'));
+      const target = document.getElementById(this.getAttribute('data-tab'));
       if (target) target.classList.add('active');
     });
   });
+}
+
+function setupAwsInternshipTabs() {
+  setupTabsWithin(document.getElementById('work-history'));
+}
+
+function setupBoringClubTabs() {
+  setupTabsWithin(document.getElementById('leadership'));
 }
