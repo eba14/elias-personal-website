@@ -27,8 +27,8 @@ function loadContentComponents() {
   const sections = [
     { id: 'about-me-container',      file: 'about-me.html' },
     { id: 'work-history-container',  file: 'work-history.html',  setup: setupAwsInternshipTabs },
-    { id: 'extracurricular-container', file: 'extracurricular.html' },
-    { id: 'leadership-container',    file: 'leadership.html',    setup: setupBoringClubTabs },
+    { id: 'extracurricular-container', file: 'extracurricular.html', setup: setupExtracurricularTabs },
+    { id: 'leadership-container',    file: 'leadership.html' },
     { id: 'coursework-container',    file: 'coursework.html',    setup: () => { setupCourseworkAccordion(); setupCourseSkillsToggle(); } },
     { id: 'projects-container',      file: 'projects.html',      setup: () => { setupProjectsTabs(); setupGalleryButtons(); } },
     { id: 'hackathons-container',    file: 'hackathons.html',    setup: setupHackathonAccordion },
@@ -224,11 +224,15 @@ function setupGalleryButtons() {
 
 // Generic year/era tab wiring, scoped to one container so multiple
 // independent tab groups on the page (AWS internship years, Boring Club
-// eras, ...) never cross-wire each other's buttons.
+// eras, ...) never cross-wire each other's buttons. When a tab button
+// carries data-title, the shared .tab-group-title heading in the same
+// container updates to match — for entries where the role title itself
+// changes between eras at the same organization.
 function setupTabsWithin(container) {
   if (!container) return;
   const buttons  = container.querySelectorAll('.internship-tab-btn');
   const contents = container.querySelectorAll('.internship-content');
+  const titleEl  = container.querySelector('.tab-group-title');
   buttons.forEach(btn => {
     btn.addEventListener('click', function () {
       buttons.forEach(b  => b.classList.remove('active'));
@@ -236,6 +240,9 @@ function setupTabsWithin(container) {
       this.classList.add('active');
       const target = document.getElementById(this.getAttribute('data-tab'));
       if (target) target.classList.add('active');
+      if (titleEl && this.hasAttribute('data-title')) {
+        titleEl.textContent = this.getAttribute('data-title');
+      }
     });
   });
 }
@@ -244,6 +251,6 @@ function setupAwsInternshipTabs() {
   setupTabsWithin(document.getElementById('work-history'));
 }
 
-function setupBoringClubTabs() {
-  setupTabsWithin(document.getElementById('leadership'));
+function setupExtracurricularTabs() {
+  setupTabsWithin(document.getElementById('extracurricular'));
 }
